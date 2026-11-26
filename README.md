@@ -1,139 +1,75 @@
 # PortalRules
 
-Choose a destination on the map, save your favorite routes, and control who can use each portal. PortalRules adds access modes, portal limits, Admin portals, progression gates, and optional Coins fares to Valheim.
-
-[User guide](https://github.com/sighsorry1029/PortalRules/blob/main/docs/user-guide.md) · [Server guide](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md)
+Step into a portal and click a destination on the map. Keep a portal for yourself, share it with your clan, or open it to everyone.
 
 ## Showcase
 
-Click any image or animation to view the original.
+<a href="https://i.ibb.co/RpKBZKGV/portalmap.png"><img src="https://i.ibb.co/RpKBZKGV/portalmap.png" alt="Portal destination map with accessible portals and a favorites list" width="620"></a>
 
-### Portal map and favorites
+*Click a portal pin or a favorite to travel there.*
 
-<a href="https://i.ibb.co/RpKBZKGV/portalmap.png"><img src="https://i.ibb.co/RpKBZKGV/portalmap.png" alt="Portal destination map with available routes and favorites" width="680"></a>
-
-Enter a portal to browse destinations available to you. The server checks access before allowing travel.
-
-| Choose a destination | Read the portal pin |
+| <a href="https://i.ibb.co/d0HPpqWP/portalmap2.png"><img src="https://i.ibb.co/d0HPpqWP/portalmap2.png" alt="A destination pin selected on the portal map" width="320"></a> | <a href="https://i.ibb.co/v6qPM7bq/portaliconshowing-notteleportable-coins-myportal-tag-andstuff.png"><img src="https://i.ibb.co/v6qPM7bq/portaliconshowing-notteleportable-coins-myportal-tag-andstuff.png" alt="Close-up of a portal pin with its tag and Coin fare" width="230"></a> |
 | --- | --- |
-| <a href="https://i.ibb.co/d0HPpqWP/portalmap2.png"><img src="https://i.ibb.co/d0HPpqWP/portalmap2.png" alt="Selecting a destination on the portal map" width="480"></a> | <a href="https://i.ibb.co/v6qPM7bq/portaliconshowing-notteleportable-coins-myportal-tag-andstuff.png"><img src="https://i.ibb.co/v6qPM7bq/portaliconshowing-notteleportable-coins-myportal-tag-andstuff.png" alt="Portal pin with fare, ownership, access mode, and travel indicators" width="180"></a> |
+| Browse destinations from the portal you entered. | Check the pin for a tag and any cargo fare. |
 
-Pins show portal names, ownership and quota labels, travel restrictions, and any Coins fare.
+[![The map centers on a portal when its favorite entry is highlighted](https://i.ibb.co/8SXKw7B/favoriteportalhover.gif)](https://i.ibb.co/8SXKw7B/favoriteportalhover.gif)
 
-[![Hovering a favorite portal to focus the map on its destination](https://i.ibb.co/8SXKw7B/favoriteportalhover.gif)](https://i.ibb.co/8SXKw7B/favoriteportalhover.gif)
+*Hover over a favorite to find it on the map.*
 
-Keep up to **10 favorites**. Hover a row to find it on the map, left-click to travel while choosing a destination, or right-click to remove it. The header arrow folds the list away.
+### Portal access
 
-### Choose who can travel
+[![A player cycles through the access modes on a portal](https://i.ibb.co/gMtyYSpp/portalmodechange.gif)](https://i.ibb.co/gMtyYSpp/portalmodechange.gif)
 
-[![Cycling a portal's access mode](https://i.ibb.co/gMtyYSpp/portalmodechange.gif)](https://i.ibb.co/gMtyYSpp/portalmodechange.gif)
+*Press **Left Shift + E** at your portal to cycle through the available modes.*
 
-Use **Left Shift + Interact** to cycle available modes when you have permission. Changing the mode does not transfer ownership.
-
-| Public | Tagged |
+| <a href="https://i.ibb.co/5XxGzsbk/publicportal.png"><img src="https://i.ibb.co/5XxGzsbk/publicportal.png" alt="Public portal with a Public access label" width="270"></a> | <a href="https://i.ibb.co/0RK1gXMh/taggedportal.png"><img src="https://i.ibb.co/0RK1gXMh/taggedportal.png" alt="Tagged portal showing its connection status" width="320"></a> |
 | --- | --- |
-| <a href="https://i.ibb.co/5XxGzsbk/publicportal.png"><img src="https://i.ibb.co/5XxGzsbk/publicportal.png" alt="Public portal hover text" width="320"></a> | <a href="https://i.ibb.co/0RK1gXMh/taggedportal.png"><img src="https://i.ibb.co/0RK1gXMh/taggedportal.png" alt="Tagged portal hover text with connection status" width="320"></a> |
+| **Public** opens the portal to everyone. | **Tagged** takes you directly to its matching portal. |
 
-New player-built portals start in **Public with no expiry by default**. Set Public Access Duration Seconds above `0` to return Public portals to Personal after a chosen duration. Tagged uses matching tags for direct connected travel instead of destination selection.
-
-| Clan access | Invite access |
+| <a href="https://i.ibb.co/NgtYZp1P/clanportalhover.png"><img src="https://i.ibb.co/NgtYZp1P/clanportalhover.png" alt="Clan portal showing its clan and portal limit" width="285"></a> | <a href="https://i.ibb.co/MxYG77C6/inviteportalhover.png"><img src="https://i.ibb.co/MxYG77C6/inviteportalhover.png" alt="Invite portal showing its mode and account limit" width="320"></a> |
 | --- | --- |
-| <a href="https://i.ibb.co/NgtYZp1P/clanportalhover.png"><img src="https://i.ibb.co/NgtYZp1P/clanportalhover.png" alt="Clan portal hover details and Clan quota" width="320"></a> | <a href="https://i.ibb.co/MxYG77C6/inviteportalhover.png"><img src="https://i.ibb.co/MxYG77C6/inviteportalhover.png" alt="Invite portal hover details and account quota" width="320"></a> |
+| **Clan** lets the builder, clan members, and guests travel. | **Invite** lets anyone travel, with separate arrival and departure cooldowns. |
 
-Clan portals welcome the Builder and the bound Clan's members, including Guests. Invite portals stay open to everyone without Public expiry, with separate departure and arrival cooldowns.
-
-| Clan map pin | Invite map pin |
+| <a href="https://i.ibb.co/fY1cySWD/clanportalmap.png"><img src="https://i.ibb.co/fY1cySWD/clanportalmap.png" alt="Clan portal pin with a quota label" width="185"></a> | <a href="https://i.ibb.co/8L9MQNWP/inviteportalmappin.png"><img src="https://i.ibb.co/8L9MQNWP/inviteportalmappin.png" alt="An Invite portal pin with the builder's quota label" width="129"></a> |
 | --- | --- |
-| <a href="https://i.ibb.co/fY1cySWD/clanportalmap.png"><img src="https://i.ibb.co/fY1cySWD/clanportalmap.png" alt="Clan portal map pin with quota label" width="160"></a> | <a href="https://i.ibb.co/8L9MQNWP/inviteportalmappin.png"><img src="https://i.ibb.co/8L9MQNWP/inviteportalmappin.png" alt="Invite portal map pin with quota label" width="129"></a> |
+| Clan pins show the shared clan quota. | Builders see their own Invite quota. |
 
-<a href="https://i.ibb.co/FbrMCsPn/invitecooldown.png"><img src="https://i.ibb.co/FbrMCsPn/invitecooldown.png" alt="Invite portal showing its remaining travel cooldown" width="680"></a>
+<a href="https://i.ibb.co/FbrMCsPn/invitecooldown.png"><img src="https://i.ibb.co/FbrMCsPn/invitecooldown.png" alt="Remaining cooldown displayed for an Invite portal" width="620"></a>
 
-Quota labels help you track portals, and Invite cooldown indicators show when a route becomes available again.
+*Check the cooldown before your next Invite trip.*
 
 ### Admin and location portals
 
-| Admin building pieces | A progression requirement |
+| <a href="https://i.ibb.co/5WYRJhHF/adminportashowuplwhiledebugmode.png"><img src="https://i.ibb.co/5WYRJhHF/adminportashowuplwhiledebugmode.png" alt="Admin Wood and Stone portals in the Hammer build menu" width="320"></a> | <a href="https://i.ibb.co/KxPfY3Yw/locatoinadminportalglobalkey.png"><img src="https://i.ibb.co/KxPfY3Yw/locatoinadminportalglobalkey.png" alt="A location portal displaying its required progression key" width="320"></a> |
 | --- | --- |
-| <a href="https://i.ibb.co/5WYRJhHF/adminportashowuplwhiledebugmode.png"><img src="https://i.ibb.co/5WYRJhHF/adminportashowuplwhiledebugmode.png" alt="Admin portal pieces in the Hammer menu while using administrator debug mode" width="320"></a> | <a href="https://i.ibb.co/KxPfY3Yw/locatoinadminportalglobalkey.png"><img src="https://i.ibb.co/KxPfY3Yw/locatoinadminportalglobalkey.png" alt="A location Admin portal with a Required GlobalKey" width="320"></a> |
+| In admin debug mode, build portals from **Hammer → Misc**. | Use **Alt + E** to set a Required GlobalKey. |
 
-Admin Wood and Stone portals appear under **Hammer → Misc** for server administrators in debug mode. Their placed frames are invisible and non-solid, with a whirling marker when a player approaches.
+[![An Admin portal shows the progression requirement for travel](https://i.ibb.co/gLRRZ0Ww/adminportalrestriction.gif)](https://i.ibb.co/gLRRZ0Ww/adminportalrestriction.gif)
 
-[![An Admin portal enforcing its Required GlobalKey](https://i.ibb.co/gLRRZ0Ww/adminportalrestriction.gif)](https://i.ibb.co/gLRRZ0Ww/adminportalrestriction.gif)
+*Require a milestone, such as defeating a boss, before players can use a portal.*
 
-Set a progression requirement with **Alt + Interact**. Without YouAreNotWorthy, it checks world GlobalKeys; with a compatible YNW installation, ordinary progression keys can be checked per character.
+[![A player uses an Admin portal inside a world location](https://i.ibb.co/tpfLhwTr/locationportal.gif)](https://i.ibb.co/tpfLhwTr/locationportal.gif)
 
-[![Using an Admin portal placed inside a world location](https://i.ibb.co/tpfLhwTr/locationportal.gif)](https://i.ibb.co/tpfLhwTr/locationportal.gif)
+*Expand World Data can place Admin portals at locations such as a trader's camp.*
 
-Expand World Data can add Admin portals to locations. Add these objects to `expand_locations.yml`, then reset the affected location instances to apply the changes:
+## Getting started
 
-```yaml
-- prefab: BogWitch_Camp
-  objects:
-  - admin_portal_stone, 0,15,0.5, 180,0,0
+1. Install **PortalRules** and **BepInExPack Valheim 5.4.2360** with your mod manager. For multiplayer, install the same PortalRules version on the host or dedicated server and every client.
+2. Build two portals. New player portals default to **Public** with no expiry, so you can travel between them right away. Press **E** to give each a name you’ll recognize on the map.
+3. Enter one portal and click the other. On the destination map, right-click a pin to save or remove a favorite. You can save up to **10**. Press **P** on the large map to show or hide portal pins.
 
-- prefab: Hildir_camp
-  objects:
-  - admin_portal_stone, -0.5,14,-0.5, 180,0,0
+**Personal** limits travel to the builder’s account. On an ordinary **Tagged** portal, the builder and eligible clan members can use the connection. Servers can enable **Invite** by raising its limit above zero. The builder or an administrator in debug mode can switch a portal into or out of Invite.
 
-- prefab: Vendor_BlackForest
-  objects:
-  - admin_portal_stone, -7,7,-0.5, 135,0,0
-```
+Servers can set portal limits, change the starting access mode, or give Public portals an expiry time. Optional **portal protection** restricts dismantling and protects unattended portals from hostile creatures and collapse when they lose support.
 
-Adjust positions and rotations to suit each location. Editing the YAML alone does not change existing instances. After `zones_reset`, the area must be generated again or visited before its portals exist. [Location and blueprint setup](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md#world-editing-mods).
+**Coin fares** are off by default. With **Pay** enabled, carrying restricted items such as silver ore through a portal that normally blocks them costs Coins based on their weight and the distance traveled. Cargo the portal already allows travels free.
 
-## Quick start
+## Compatibility
 
-Install PortalRules on the server and clients, then enter an accessible non-Tagged portal and select a destination on the map. Tagged portals use their connected destination directly.
+- **TargetPortal** conflicts with PortalRules. Enable only one of them.
+- **Clan** supplies membership for Clan access. **YouAreNotWorthy** can check progression requirements per character. Without it, Admin portals use shared world keys.
+- **CurrencyPocket** or **EndosCoinPurse** can pay fares from a wallet. Use one wallet mod at a time.
+- **STUWard** controls damage and dismantling inside its active wards. PortalRules protection applies outside them when enabled.
+- **Crossplay** uses PlayFab accounts for ownership and Invite cooldowns. The overall account portal limit applies only to Steamworks sessions.
 
-Servers can optionally enable [portal protection](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md#optional-portal-protection): trusted players can dismantle portals, player attacks are blocked, and hostile creatures cannot damage unattended portals. Unsupported portals are protected from collapse while unattended and can collapse when a trusted player approaches. This setting is off by default.
-
-These are the default controls; **Interact** is normally **E**.
-
-| To… | Do this |
-| --- | --- |
-| Set a portal tag | Press **Interact**. |
-| Change its access mode | Hold **Left Shift + Interact**. |
-| Show or hide available portal pins | Press **P** on the large map. |
-| Add or remove a favorite | **Right-click** a portal pin. |
-| Use a favorite | **Left-click** its row while selecting a destination. |
-| Find or remove a favorite | **Hover** its row to focus the map; **right-click** to remove it. |
-| Edit an Admin portal's GlobalKey | Press **Alt + Interact** with administrator debug access. |
-
-Portal fares are **Off** by default, so normal item teleport restrictions apply. A server can enable **Pay** to let ordinary restricted cargo travel for a Coins fare based on weight and distance. [Items, fares, and wallets](https://github.com/sighsorry1029/PortalRules/blob/main/docs/user-guide.md#restricted-items-and-coins-fares).
-
-## Access modes
-
-| Mode | Who can use it |
-| --- | --- |
-| Personal | The Builder's authenticated account. |
-| Clan | The Builder and the bound Clan's Primary and Guest members. |
-| Public | Everyone; eligible player portals later return to Personal. |
-| Invite | Everyone, without Public expiry. Disabled by default; servers can enable it with account limits and travel cooldowns. |
-| Tagged | Direct travel between matching tags. Ordinary portals are restricted to the Builder and the bound Clan, including Guests. |
-| Admin | Server-approved administrators; the Builder also retains access on existing ordinary Admin-mode portals. |
-
-Player portals cycle **Personal → Clan → Public → Invite → Tagged**; unavailable modes are skipped. Admin prefabs start Public and cycle **Admin → Public → Tagged**. Their Tagged connections are public, but their Tagged map pins are visible only to administrators in debug mode.
-
-Mode changes require the Builder, an eligible Clan member, or administrator debug access. **Only the Builder may enter or leave Invite.** Required GlobalKeys still apply. [Full access rules](https://github.com/sighsorry1029/PortalRules/blob/main/docs/user-guide.md#access-modes-and-the-builder).
-
-## Installation and compatibility
-
-Use a Valheim mod manager, or place `PortalRules.dll` in `BepInEx/plugins`. Install the **same PortalRules version on the server and all clients**. Requires **BepInExPack Valheim 5.4.2351**; PortalRules itself does not require Jotunn.
-
-- **Do not combine with TargetPortal.** PortalRules declares it incompatible.
-- **Clan:** requires a compatible Clan API v4 for Clan access.
-- **YouAreNotWorthy:** optional character progression checks and localized missing-key messages. If installed with an unavailable API, key-gated portals stay blocked.
-- **Coin wallets:** supports CurrencyPocket 1.0.15 or EndosCoinPurse 1.0.5. Use **one wallet mod at a time**.
-- **Crossplay:** overall account portal limits are inactive on PlayFab; Invite limits and cooldowns remain active. [Server and Crossplay details](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md#accounts-and-crossplay).
-
-## Guides and support
-
-Launch once to generate `BepInEx/config/sighsorry.PortalRules.cfg`. Server gameplay settings are synchronized; map shortcuts, wheel zoom, and other client preferences stay local.
-
-| Guide | Covers |
-| --- | --- |
-| [User guide](https://github.com/sighsorry1029/PortalRules/blob/main/docs/user-guide.md) | Access rules, mode changes, maps, favorites, cooldowns, item restrictions, and Coins fares. |
-| [Server guide](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md) | Defaults, account and Clan limits, Crossplay, YAML files, Admin portals, and world-editing setup. |
-
-[GitHub](https://github.com/sighsorry1029/PortalRules) · [Report an issue](https://github.com/sighsorry1029/PortalRules/issues) · [Discord](https://discord.gg/jkcJCq2sK5) · [Changelog](https://github.com/sighsorry1029/PortalRules/blob/main/Thunderstore/CHANGELOG.md)
+[Player guide](https://github.com/sighsorry1029/PortalRules/blob/main/docs/user-guide.md) · [Server settings and portal limits](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md) · [Location and blueprint setup](https://github.com/sighsorry1029/PortalRules/blob/main/docs/server-guide.md#world-editing-mods) · [Report an issue](https://github.com/sighsorry1029/PortalRules/issues) · [Discord](https://discord.gg/jkcJCq2sK5)

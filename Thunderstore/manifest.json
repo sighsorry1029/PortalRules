@@ -1,8 +1,8 @@
 {
   "name": "PortalRules",
-  "version_number": "1.1.9",
+  "version_number": "1.1.10",
   "website_url": "https://discord.gg/jkcJCq2sK5",
-  "description": "Adds secure portal travel with a map for choosing destinations, Personal, Public, Invite, Clan and Tagged access modes, portal limits, Admin portals, GlobalKey gates, favorites, cooldowns, and optional cargo-weight Coin fares.",
+  "description": "Choose portal destinations on the map, save favorites, and share portals with your clan or everyone. Use matching tags for direct travel, set portal limits, require boss kills at Admin portals, and charge coin fares for carrying restricted items.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360"
   ]

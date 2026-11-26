@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.10
+
+- Rebuilt for Valheim 1.0.30. When the world blocks portal travel during boss fights, the server and client now read the correct active boss count. Update the host or dedicated server and all clients together.
+- Fixed Required GlobalKey validation on Admin portals. On 1.0.30, `killed_surtling` is a valid requirement and `Count` is reserved.
+- Rewrote the README around the first portal trip, access modes, and optional fares. All 12 screenshots and 4 GIFs have captions. The Expand World Data placement example is now in the server guide, and the package description highlights what players can do.
+
 ## 1.1.9
 
 - Added recovery for portal destination maps that keep following the mouse after the button is released when a UI release event is missed or interrupted. Recovery runs after normal UI click handling and does not trigger a teleport by itself.

@@ -4,7 +4,7 @@
 
 ## Installation
 
-Install the same PortalRules version on the server and every client, with **BepInExPack Valheim 5.4.2351**. For a manual installation, put `PortalRules.dll` in `BepInEx/plugins/`. Configuration and version checks use the bundled ServerSync integration.
+Install the same PortalRules version on the server and every client, with **BepInExPack Valheim 5.4.2360**. For a manual installation, put `PortalRules.dll` in `BepInEx/plugins/`. Configuration and version checks use the bundled ServerSync integration.
 
 PortalRules does not require Jotunn; leave it installed if another mod needs it. **TargetPortal is incompatible with PortalRules.**
 
@@ -199,7 +199,21 @@ The server calculates the route and final fare from the client cargo-weight snap
 
 ## World-editing mods
 
-Use Admin prefabs for permanent system portals and creatorless Tagged connections. For Expand World Data placement coordinates and the complete three-location example, see [Admin and location portals in the main README](https://github.com/sighsorry1029/PortalRules/blob/main/README.md#admin-and-location-portals).
+Use Admin prefabs for permanent system portals and creatorless Tagged connections. For example, these entries in Expand World Data's `expand_locations.yml` place a stone portal at three traders. Adjust the positions and rotations to fit your locations.
+
+```yaml
+- prefab: BogWitch_Camp
+  objects:
+  - admin_portal_stone, 0,15,0.5, 180,0,0
+
+- prefab: Hildir_camp
+  objects:
+  - admin_portal_stone, -0.5,14,-0.5, 180,0,0
+
+- prefab: Vendor_BlackForest
+  objects:
+  - admin_portal_stone, -7,7,-0.5, 135,0,0
+```
 
 - **InfinityHammer:** use `data=true` when saving blueprint data that must retain a Required GlobalKey. Merely copying a visible portal or its tag does not preserve that requirement. For new creatorless ordinary portals, PortalRules initializes Public system access without Builder attribution; do not rely on a copied authority stamp to restore player ownership, modes, or a Required GlobalKey. Prefer Admin prefabs for key-gated blueprint portals.
 - **Expand World Data:** place `PortalRules RequiredGlobalKey` on the portal child through `objectData` or `locationObjectData`. Explicit child or blueprint data, including an empty requirement, overrides the biome default.

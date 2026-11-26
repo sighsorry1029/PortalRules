@@ -121,6 +121,45 @@ try {
     }
     $gameReference = $module.AssemblyReferences | Where-Object Name -eq 'assembly_valheim'
     $game = $resolver.Resolve($gameReference).MainModule
+    # Enum members compile to integers. Resolving GetGlobalKey alone cannot detect
+    # a build against an older game whose activeBosses and Count had other values.
+    $keyValues = @{}
+    foreach ($field in $game.GetType('GlobalKeys').Fields) {
+        if ($field.IsLiteral) { $keyValues[$field.Name] = [int]$field.Constant }
+    }
+    foreach ($name in @('activeBosses', 'NonServerOption', 'Count')) {
+        if (!$keyValues.ContainsKey($name)) { throw "GlobalKeys.$name missing in target game" }
+    }
+    foreach ($site in @(
+        @('PortalRules.PublicPortalCatalog', 'TryAuthorizePortalSource'),
+        @('PortalRules.PublicPortalTeleportService', 'CanCompleteGrantedTeleport')
+    )) {
+        $method = $module.GetType($site[0]).Methods | Where-Object Name -eq $site[1]
+        $call = @($method.Body.Instructions | Where-Object {
+            $_.Operand -is [Mono.Cecil.MethodReference] -and
+            $_.Operand.FullName -eq 'System.Boolean ZoneSystem::GetGlobalKey(GlobalKeys,System.Single&)'
+        })
+        # The out float is a local address, pushed immediately after the enum.
+        if ($call.Count -ne 1 -or $call[0].Previous.OpCode.Name -notin @('ldloca', 'ldloca.s') -or
+            $call[0].Previous.Previous.OpCode.Name -notin @('ldc.i4', 'ldc.i4.s') -or
+            $call[0].Previous.Previous.Operand -ne $keyValues.activeBosses) {
+            $failures.Add("$($site[1]) must query GlobalKeys.activeBosses ($($keyValues.activeBosses))")
+        }
+    }
+    $normalizeKey = $module.GetType('PortalRules.PublicPortalData').Methods |
+        Where-Object Name -eq 'TryNormalizeRequiredGlobalKey'
+    $isDefined = $normalizeKey.Body.Instructions | Where-Object {
+        $_.Operand -is [Mono.Cecil.MethodReference] -and $_.Operand.DeclaringType.FullName -eq 'System.Enum' -and
+        $_.Operand.Name -eq 'IsDefined'
+    }
+    $reservedValues = @(for ($ins = $isDefined.Next; $null -ne $ins; $ins = $ins.Next) {
+        if ($ins.OpCode.Name -in @('ldc.i4', 'ldc.i4.s') -and
+            $ins.Next.OpCode.Name -match '^(beq|bne\.un|ceq)(\.s)?$') { [int]$ins.Operand }
+    })
+    if ($reservedValues.Count -ne 2 -or $reservedValues -notcontains $keyValues.NonServerOption -or
+        $reservedValues -notcontains $keyValues.Count) {
+        $failures.Add("Reserved GlobalKeys must match NonServerOption ($($keyValues.NonServerOption)) and Count ($($keyValues.Count))")
+    }
     # Original private members accessed through cached FieldRefs or exact Harmony targets.
     $privateFields = 0
     foreach ($contract in @(
